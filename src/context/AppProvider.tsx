@@ -24,6 +24,7 @@ interface AppContextValue {
   pinned: Set<TeamCode>;
   isPinned: (code: TeamCode) => boolean;
   togglePin: (code: TeamCode) => void;
+  clearPins: () => void;
   pinMatch: (home: TeamCode, away: TeamCode) => void;
   unpinMatch: (home: TeamCode, away: TeamCode) => void;
   isMatchPinned: (home: TeamCode, away: TeamCode) => boolean;
