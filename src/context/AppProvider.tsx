@@ -195,6 +195,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       pinned,
       isPinned: (code) => pinned.has(code),
       togglePin,
+      clearPins,
       pinMatch,
       unpinMatch,
       isMatchPinned: (home, away) => pinned.has(home) || pinned.has(away),
