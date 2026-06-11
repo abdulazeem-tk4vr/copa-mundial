@@ -431,6 +431,193 @@ h2 .bar {
   margin-bottom: 18px;
 }
 
+.collapsible-section .section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 18px;
+  margin: 0;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  background: rgba(74, 8, 40, 0.5);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.collapsible-section .section-toggle:hover {
+  background: rgba(74, 8, 40, 0.68);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.collapsible-section.open .section-toggle {
+  border-color: rgba(255, 179, 0, 0.45);
+  box-shadow: 0 4px 20px rgba(74, 8, 40, 0.25);
+}
+
+.collapsible-section .section-toggle-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.collapsible-section .section-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.collapsible-section .section-toggle h2 {
+  margin-bottom: 0;
+  text-shadow: 0 2px 0 #8E1140;
+}
+
+.collapsible-section .section-toggle h2 .bar {
+  display: none;
+}
+
+.collapsible-section .section-scope {
+  display: inline;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(0.72rem, 2vw, 0.92rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--sun);
+  text-shadow: none;
+  text-transform: none;
+}
+
+.collapsible-section .section-sub {
+  margin: 8px 0 0;
+  color: rgba(255, 244, 224, 0.88);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.collapsible-section .section-hint {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sun);
+  opacity: 0.95;
+}
+
+.collapsible-section .section-action {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 179, 0, 0.18);
+  border: 1.5px solid rgba(255, 179, 0, 0.45);
+  color: var(--cream);
+}
+
+.collapsible-section .section-action-label {
+  font-family: "Outfit", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.collapsible-section .section-chevron-icon {
+  display: block;
+  transition: transform 0.28s cubic-bezier(0.34, 1.2, 0.64, 1);
+  transform: rotate(-90deg);
+}
+
+.collapsible-section .section-chevron-icon.open {
+  transform: rotate(0deg);
+}
+
+.collapsible-section .section-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: #3A0418;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.collapsible-section .section-body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collapsible-section.open .section-body-wrap {
+  grid-template-rows: 1fr;
+}
+
+.collapsible-section .section-body {
+  overflow: hidden;
+  min-height: 0;
+  padding-top: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.24s ease,
+    transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    padding-top 0.28s ease;
+}
+
+.collapsible-section.open .section-body {
+  padding-top: 18px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.collapsible-section .section-toggle:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .collapsible-section .section-action-label {
+    display: none;
+  }
+
+  .collapsible-section .section-action {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapsible-section .section-body-wrap,
+  .collapsible-section .section-body,
+  .collapsible-section .section-chevron-icon {
+    transition: none;
+  }
+
+  .collapsible-section.closed .section-body {
+    display: none;
+  }
+
+  .collapsible-section.open .section-body {
+    opacity: 1;
+    transform: none;
+    padding-top: 18px;
+  }
+}
+
 .fi {
   display: inline-block;
   border-radius: 6px;
