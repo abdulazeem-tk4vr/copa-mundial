@@ -71,34 +71,53 @@ export default function App() {
     return () => document.removeEventListener("click", onClick, true);
   }, [playUiClick]);
 
-  const pinnedMatches = useMemo(
-    () =>
-      pinned.size
-        ? upcoming.filter((m) => pinned.has(m.h) || pinned.has(m.a))
-        : [],
-    [upcoming, pinned]
-  );
+  const pinnedMatches = useMemo(() => {
+    if (!pinned.size) return [];
+    if (combinedFilters) return filteredUpcoming;
+    return filteredUpcoming.filter((m) => pinned.has(m.h) || pinned.has(m.a));
+  }, [filteredUpcoming, pinned, combinedFilters]);
 
-  const otherMatches = useMemo(
-    () =>
-      pinned.size
-        ? upcoming.filter((m) => !pinned.has(m.h) && !pinned.has(m.a))
-        : upcoming,
-    [upcoming, pinned]
-  );
+  const otherMatches = useMemo(() => {
+    if (combinedFilters) return [];
+    if (pinned.size) {
+      return filteredUpcoming.filter((m) => !pinned.has(m.h) && !pinned.has(m.a));
+    }
+    return filteredUpcoming;
+  }, [filteredUpcoming, pinned, combinedFilters]);
 
   const yourNextCards = useMemo((): PinnedNextCard[] => {
     if (!pinned.size) return [];
     const byMatch = new Map<number, PinnedNextCard>();
     for (const code of pinned as Set<TeamCode>) {
-      const nm = upcoming.find((m) => m.t > tick && matchInvolvesTeam(m, code));
+      const nm = filteredUpcoming.find((m) => m.t > tick && matchInvolvesTeam(m, code));
       if (!nm) continue;
       const existing = byMatch.get(nm.i);
       if (existing) existing.codes.push(code);
       else byMatch.set(nm.i, { m: nm, codes: [code] });
     }
     return [...byMatch.values()].sort((a, b) => a.m.t - b.m.t);
-  }, [pinned, upcoming, tick]);
+  }, [pinned, filteredUpcoming, tick]);
+
+  const filterEmptyHint = useMemo(() => {
+    if (combinedFilters) {
+      return " Your team doesn't play at this stadium — clear a filter or hit Reset all.";
+    }
+    if (hasStadiumFilter) {
+      return " No matches at this stadium — try another venue or reset filters.";
+    }
+    return "";
+  }, [combinedFilters, hasStadiumFilter]);
+
+  const resetAllFilters = () => {
+    setStadiumFilter("all");
+    clearPins();
+  };
+
+  const upcomingScope = useMemo(
+    () =>
+      formatStadiumScope(stadiumFilter, [...otherMatches, ...filteredKnockouts]),
+    [stadiumFilter, otherMatches, filteredKnockouts]
+  );
 
   return (
     <>
