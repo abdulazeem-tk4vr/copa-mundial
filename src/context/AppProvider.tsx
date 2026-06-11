@@ -155,6 +155,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [setPinnedCodes, sfxOn]
   );
 
+  const clearPins = useCallback(() => {
+    setPinnedCodes((prev) => {
+      if (!prev.length) return prev;
+      playClick(sfxOn, 420);
+      return [];
+    });
+  }, [setPinnedCodes, sfxOn]);
+
   const pinMatch = useCallback(
     (home: TeamCode, away: TeamCode) => {
       setPinnedCodes((prev) => {
