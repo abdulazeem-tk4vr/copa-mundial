@@ -126,6 +126,12 @@ export default function App() {
       <Header />
       <HeroSection liveMatch={liveMatch} nextMatch={nextMatch} now={tick} />
 
+      <FilterPanel
+        stadiumFilter={stadiumFilter}
+        onStadiumChange={setStadiumFilter}
+        onResetAll={resetAllFilters}
+      />
+
       <section id="yourNextSection">
         <SectionHeading
           title="Your team's next match"
