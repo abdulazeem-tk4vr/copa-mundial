@@ -8,14 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import type { TeamCode } from "../data/schedule";
-import {
-  isGroovePlaying,
-  playCheer,
-  playClick,
-  resumeAudioContext,
-  startGroove,
-  stopGroove,
-} from "../lib/audio";
+import { playCheer, playClick, resumeAudioContext, startGroove, stopGroove } from "../lib/audio";
 import { burstConfetti } from "../lib/confetti";
 import { appConfig } from "../config";
 import { useLocalStorage } from "../hooks/useLocalStorage";
@@ -48,7 +41,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     MUSIC_KEY,
     appConfig.musicEnabledByDefault
   );
-  const bgMusicRef = useRef<HTMLAudioElement | null>(null);
   const userAudioRef = useRef<HTMLAudioElement | null>(null);
   const userAudioUrlRef = useRef<string | null>(null);
 
@@ -64,7 +56,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       URL.revokeObjectURL(userAudioUrlRef.current);
       userAudioUrlRef.current = null;
     }
-    bgMusicRef.current?.pause();
   }, []);
 
   const tryStartMusic = useCallback(async (): Promise<boolean> => {
@@ -78,36 +69,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return false;
       }
     }
-    if (isGroovePlaying()) return true;
-    const bg = bgMusicRef.current;
-    if (appConfig.daiDaiEnabled && bg) {
+    if (appConfig.grooveEnabled) {
       try {
-        await bg.play();
+        resumeAudioContext();
+        startGroove();
         return true;
       } catch {
-        /* fall through to synthesized groove */
+        return false;
       }
     }
-    try {
-      resumeAudioContext();
-      startGroove();
-      return true;
-    } catch {
-      return false;
-    }
+    return false;
   }, [musicOn]);
-
-  useEffect(() => {
-    // dai-dai track — playback gated by appConfig.daiDaiEnabled in tryStartMusic
-    const bg = new Audio("/assets/dai-dai.mp3");
-    bg.loop = true;
-    bg.volume = 0.15;
-    bgMusicRef.current = bg;
-    return () => {
-      bg.pause();
-      bgMusicRef.current = null;
-    };
-  }, []);
 
   useEffect(() => {
     if (musicOn) {
