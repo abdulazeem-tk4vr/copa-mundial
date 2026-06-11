@@ -139,12 +139,13 @@ export default function App() {
         />
         <div className="next-strip" id="yourNext">
           {!pinned.size ? (
-            <div className="empty" style={{ gridColumn: "1 / -1" }}>
-              Pin a team below and its next fixture appears here with a countdown. ⏱️
+            <div className="empty next-empty">
+              Pin a team in Filters and its next fixture appears here with a countdown. ⏱️
             </div>
           ) : yourNextCards.length === 0 ? (
-            <div className="empty" style={{ gridColumn: "1 / -1" }}>
+            <div className="empty next-empty">
               No upcoming group fixtures left for your pinned teams — eyes on the knockout slots below! 🏆
+              {filterEmptyHint}
             </div>
           ) : (
             yourNextCards.map((card) => (
