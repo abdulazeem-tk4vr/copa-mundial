@@ -6,22 +6,55 @@ import { Header } from "./components/Header";
 import { HeroSection } from "./components/HeroSection";
 import { MatchList } from "./components/MatchList";
 import { NextCard } from "./components/NextCard";
+import { CollapsibleSection } from "./components/CollapsibleSection";
 import { SectionHeading } from "./components/SectionHeading";
+import { FilterPanel } from "./components/FilterPanel";
 import { ScrollToTopButton } from "./components/ScrollToTopButton";
-import { TeamPicker } from "./components/TeamPicker";
 import { useApp } from "./context/AppProvider";
 import { burstConfetti } from "./lib/confetti";
 import { formatTimezoneLabel } from "./lib/format";
-import { matchInvolvesTeam } from "./lib/schedule";
+import { filterKnockouts, filterMatches, matchInvolvesTeam } from "./lib/schedule";
+import { formatStadiumScope, type StadiumFilter as StadiumFilterValue } from "./lib/stadiums";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 import { useNow } from "./hooks/useNow";
 import { useSchedule } from "./hooks/useSchedule";
 import type { PinnedNextCard } from "./types";
 
+const STADIUM_FILTER_KEY = "wc26-stadium";
+
 export default function App() {
   const tick = useNow(1000);
   const matchTick = useNow(60_000);
-  const { pinned, playUiClick } = useApp();
-  const { upcoming, knockouts, nextMatch, liveMatch } = useSchedule(matchTick);
+  const { pinned, playUiClick, clearPins } = useApp();
+  const [stadiumFilter, setStadiumFilter] = useLocalStorage<StadiumFilterValue>(
+    STADIUM_FILTER_KEY,
+    "all"
+  );
+  const { upcoming, knockouts } = useSchedule(matchTick);
+
+  const hasStadiumFilter = stadiumFilter !== "all";
+  const hasTeamFilter = pinned.size > 0;
+  const combinedFilters = hasTeamFilter && hasStadiumFilter;
+
+  const filteredUpcoming = useMemo(
+    () => filterMatches(upcoming, pinned, stadiumFilter),
+    [upcoming, pinned, stadiumFilter]
+  );
+
+  const filteredKnockouts = useMemo(
+    () => filterKnockouts(knockouts, pinned, stadiumFilter),
+    [knockouts, pinned, stadiumFilter]
+  );
+
+  const liveMatch = useMemo(
+    () => filteredUpcoming.find((m) => m.t <= tick),
+    [filteredUpcoming, tick]
+  );
+
+  const nextMatch = useMemo(
+    () => filteredUpcoming.find((m) => m.t > tick),
+    [filteredUpcoming, tick]
+  );
 
   useEffect(() => {
     burstConfetti(50);
