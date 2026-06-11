@@ -235,6 +235,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [
       pinned,
       togglePin,
+      clearPins,
       pinMatch,
       unpinMatch,
       sfxOn,
