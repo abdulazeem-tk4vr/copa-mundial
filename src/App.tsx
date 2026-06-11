@@ -155,38 +155,35 @@ export default function App() {
         </div>
       </section>
 
-      <section id="pinnedSection">
-        <SectionHeading
-          title="Your teams"
-          subtitle="Pinned squads float to the top. Tap the star on any match, or pick teams below."
-        />
+      <CollapsibleSection
+        id="pinnedSection"
+        storageKey="wc26-section-teams"
+        title="Your teams"
+        subtitle="Pinned squads float to the top. Tap the star on any match, or pick teams in Filters."
+        count={pinnedMatches.length}
+      >
         <MatchList
           matches={pinnedMatches}
           now={matchTick}
-          emptyMessage="No teams pinned yet — pick your squads below and their matches will live up here. 🏆"
+          emptyMessage={`No teams pinned yet — pick squads in Filters and their matches will live up here. 🏆${filterEmptyHint}`}
         />
-      </section>
+      </CollapsibleSection>
 
-      <section>
-        <SectionHeading
-          title="Pick your teams"
-          subtitle="Pin as many as you like — their fixtures jump to the top."
-        />
-        <TeamPicker />
-      </section>
-
-      <section>
-        <SectionHeading
-          title="All upcoming matches"
-          subtitle={`Times shown in your local timezone: ${formatTimezoneLabel()}.`}
-        />
+      <CollapsibleSection
+        id="upcomingSection"
+        storageKey="wc26-section-upcoming"
+        title="All upcoming matches"
+        scope={upcomingScope}
+        subtitle={`Times shown in your local timezone: ${formatTimezoneLabel()}.`}
+        count={otherMatches.length + filteredKnockouts.length}
+      >
         <MatchList
           matches={otherMatches}
           now={matchTick}
-          emptyMessage="No upcoming matches in the schedule."
-          knockouts={knockouts}
+          emptyMessage={`No upcoming matches in the schedule.${filterEmptyHint}`}
+          knockouts={filteredKnockouts}
         />
-      </section>
+      </CollapsibleSection>
 
       <footer>
         FIFA World Cup 2026 · Canada · Mexico · USA · June 11 – July 19 · Schedule per Al Jazeera (11
