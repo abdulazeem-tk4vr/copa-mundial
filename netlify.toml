@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback (harmless for this single-page app; needed if you add client routes later)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
